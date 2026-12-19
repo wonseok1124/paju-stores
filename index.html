@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -71,9 +71,17 @@
     }
   }
   * { box-sizing: border-box; }
+  /* iOS Safari auto-zooms on focus when input font-size is below 16px */
+  input, textarea, select {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
   html, body {
     margin: 0;
     padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     background: var(--ground);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
@@ -86,7 +94,9 @@
     padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .wrap {
+    width: 100%;
     max-width: 920px;
+    min-width: 0;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -256,13 +266,15 @@
   .search-input {
     appearance: none;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     height: 44px;
     border: 0;
     border-radius: 12px;
     background: var(--fill);
     color: var(--text);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     padding: 0 40px 0 40px;
     outline: none;
   }
@@ -462,6 +474,8 @@
     display: none;
     align-items: flex-end;
     justify-content: center;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   .backdrop.open { display: flex; }
   @media (min-width: 720px) {
@@ -470,13 +484,15 @@
   .sheet {
     background: var(--card);
     width: 100%;
-    max-width: 600px;
+    min-width: 0;
+    max-width: min(600px, 100%);
     max-height: 88vh;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
   }
   @media (min-width: 720px) {
     .sheet { border-radius: 22px; max-height: 84vh; }
@@ -487,7 +503,9 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
   }
+  .sheet-head > * { min-width: 0; }
   .sheet-title {
     margin: 0;
     font-size: 20px;
@@ -514,6 +532,9 @@
   }
   .sheet-body {
     padding: 0 18px calc(22px + env(safe-area-inset-bottom));
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -578,6 +599,8 @@
     background: var(--fill);
     border-radius: 14px;
     padding: 12px 14px;
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -604,18 +627,21 @@
   .memo-add-row {
     display: flex;
     gap: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
   .memo-input {
     appearance: none;
     flex: 1;
     min-width: 0;
+    max-width: 100%;
     height: 42px;
     border: 0;
     border-radius: 10px;
     background: var(--card);
     color: var(--text);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     padding: 0 12px;
     outline: none;
   }
@@ -685,6 +711,8 @@
     background: var(--fill);
     border-radius: 14px;
     padding: 10px;
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -776,12 +804,15 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   .popup-backdrop.open { display: flex; }
   .popup-card {
     background: var(--card);
     width: 100%;
-    max-width: 420px;
+    min-width: 0;
+    max-width: min(420px, 100%);
     border-radius: 22px;
     padding: 20px;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
@@ -804,7 +835,10 @@
     margin-top: -8px;
   }
   .popup-list {
+    overflow-x: hidden;
     overflow-y: auto;
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 6px;
