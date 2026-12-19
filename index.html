@@ -59,7 +59,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
   }
   .wrap {
     max-width: 920px;
@@ -77,8 +77,9 @@
 
   .hero {
     background: linear-gradient(135deg, #131722 0%, #243047 100%);
-    border-radius: 20px;
-    padding: 20px;
+    border-radius: 0 0 22px 22px;
+    margin: 0 -16px;
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 20px;
     color: #FFFFFF;
     overflow: hidden;
     display: flex;
@@ -613,6 +614,59 @@
   }
   .memo-del-btn:active { background: var(--fill); color: var(--red); }
 
+  .memo-group {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .memo-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .memo-store-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    min-height: 32px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .memo-store-btn .glyph { width: 15px; height: 15px; color: var(--faint); }
+  .memo-store-btn:active { opacity: 0.6; }
+  .memo-group-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .allmemo-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .allmemo-empty small {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--faint);
+  }
+
   .popup-backdrop {
     position: fixed;
     inset: 0;
@@ -671,6 +725,14 @@
     cursor: pointer;
   }
   .popup-ok-btn:active { transform: scale(0.98); }
+  @media (min-width: 720px) {
+    body { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+    .hero {
+      margin: 0;
+      padding: 20px;
+      border-radius: 20px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -702,9 +764,9 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
           <span>전체 체크 해제</span>
         </button>
-        <button type="button" class="hero-btn solid" id="copyTodoBtn">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-          <span>미방문 복사</span>
+        <button type="button" class="hero-btn solid" id="allMemosBtn">
+          <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span id="allMemosBtnLabel">전체 메모</span>
         </button>
       </div>
     </div>
@@ -713,7 +775,6 @@
     </div>
     <div class="hero-meta">
       <span id="remainText">미방문 14곳</span>
-      <span>권역·거리 가까운 순 · 눌러서 상세·메모</span>
     </div>
   </section>
 
@@ -730,9 +791,6 @@
       <button type="button" class="chip" data-filter="todo">미방문</button>
       <button type="button" class="chip" data-filter="done">완료</button>
       <button type="button" class="chip" data-filter="issue">이슈·재계약</button>
-      <button type="button" class="chip" data-filter="김경남">김경남</button>
-      <button type="button" class="chip" data-filter="윤도환">윤도환</button>
-      <button type="button" class="chip" data-filter="김유리">김유리</button>
     </div>
   </section>
 
@@ -827,10 +885,25 @@
   </div>
 </div>
 
+<div class="backdrop" id="allMemoBackdrop" role="dialog" aria-modal="true" aria-labelledby="allMemoTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="allMemoTitle">전체 메모</h2>
+        <p class="sheet-sub" id="allMemoSub"></p>
+      </div>
+      <button type="button" class="close-btn" id="closeAllMemo" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="allMemoBody"></div>
+  </div>
+</div>
+
 <script>
 const STORES = [
   {
-    id: "unjeong-byeolsup", zone: "운정 가람·와동", name: "GS25 운정별숲점", manager: "윤도환",
+    id: "unjeong-byeolsup", zone: "운정 가람·와동", name: "GS25 운정별숲점",
     shortTime: "평일 오전 (~12시) · 수 선호", typeHours: "GS2타입 / 24시간", contractEnd: "2027-11-29 ('27년 재계약 대상점)",
     sales: "1,676천원", margin: "26.9%", profit: "288천원", profitNeg: false,
     concepts: ["카페25", "호빵", "군고구마", "배달/픽업"],
@@ -840,7 +913,7 @@ const STORES = [
     address: "경기 파주시 가람로134번길 24", mapUrl: "https://place.map.kakao.com/802045829"
   },
   {
-    id: "unjeong-hildes", zone: "운정 가람·와동", name: "GS25 운정힐데스점", manager: "윤도환",
+    id: "unjeong-hildes", zone: "운정 가람·와동", name: "GS25 운정힐데스점",
     shortTime: "평일 오전~15시 (12:30*)", typeHours: "GS2타입 / 18시간", contractEnd: "2029-07-29",
     sales: "1,817천원", margin: "27.2%", profit: "1,096천원", profitNeg: false,
     concepts: ["카페25", "치킨25", "배달/픽업"],
@@ -850,7 +923,7 @@ const STORES = [
     address: "경기 파주시 가람로134번길 53", mapUrl: "https://place.map.kakao.com/1485403262"
   },
   {
-    id: "unjeong-gentle", zone: "운정 가람·와동", name: "GS25 운정젠틀점", manager: "윤도환",
+    id: "unjeong-gentle", zone: "운정 가람·와동", name: "GS25 운정젠틀점",
     shortTime: "15:30까지 / 남(야간)", typeHours: "GS2타입 / 24시간", contractEnd: "2030-03-17",
     sales: "1,767천원", margin: "22.7%", profit: "-1,624천원", profitNeg: true,
     concepts: ["카페25"],
@@ -860,7 +933,7 @@ const STORES = [
     address: "경기 파주시 가람로51번길 13", mapUrl: "https://place.map.kakao.com/1770835309"
   },
   {
-    id: "unjeong-sarang", zone: "운정 가람·와동", name: "GS25 운정사랑점", manager: "김유리",
+    id: "unjeong-sarang", zone: "운정 가람·와동", name: "GS25 운정사랑점",
     shortTime: "시간 무관 (18h 부부)", typeHours: "GS1타입 / 18시간", contractEnd: "2030-09-29",
     sales: "1,123천원", margin: "29.3%", profit: "-167천원", profitNeg: true,
     concepts: ["카페25", "픽업"],
@@ -870,7 +943,7 @@ const STORES = [
     address: "경기 파주시 소리천로 203", mapUrl: "https://place.map.kakao.com/191535026"
   },
   {
-    id: "unjeong-sarabang", zone: "운정 가람·와동", name: "GS25 운정사라방점", manager: "김경남",
+    id: "unjeong-sarabang", zone: "운정 가람·와동", name: "GS25 운정사라방점",
     shortTime: "평일 14~22시", typeHours: "GS2타입 / 24시간", contractEnd: "2028-09-23",
     sales: "1,554천원", margin: "28.1%", profit: "-1,918천원", profitNeg: true,
     concepts: ["카페25", "군고구마", "배달/픽업"],
@@ -880,7 +953,7 @@ const STORES = [
     address: "경기 파주시 가람로21번길 25-20", mapUrl: "https://place.map.kakao.com/27498523"
   },
   {
-    id: "paju-garammaeul", zone: "운정 가람·와동", name: "GS25 파주가람마을점", manager: "김경남",
+    id: "paju-garammaeul", zone: "운정 가람·와동", name: "GS25 파주가람마을점",
     shortTime: "06~01시", typeHours: "GS1타입 / 19시간", contractEnd: "2031-09-23",
     sales: "1,697천원", margin: "25.5%", profit: "-2,325천원 ('26.09 신규)", profitNeg: true,
     concepts: ["카페25", "배달/픽업"],
@@ -890,7 +963,7 @@ const STORES = [
     address: "경기 파주시 가람로21번길 52-17", mapUrl: "https://place.map.kakao.com/534262978"
   },
   {
-    id: "unjeong-garam", zone: "운정 가람·와동", name: "GS25 운정가람점", manager: "김경남",
+    id: "unjeong-garam", zone: "운정 가람·와동", name: "GS25 운정가람점",
     shortTime: "평일 08~17시", typeHours: "GS2타입 / 24시간", contractEnd: "2029-10-31",
     sales: "2,147천원", margin: "25.9%", profit: "941천원", profitNeg: false,
     concepts: ["카페25", "치킨25", "배달/픽업"],
@@ -900,7 +973,7 @@ const STORES = [
     address: "경기 파주시 미래로602번길 11", mapUrl: "https://place.map.kakao.com/18819543"
   },
   {
-    id: "unjeong-gajaeulro", zone: "운정 가람·와동", name: "GS25 운정가재울로점", manager: "윤도환",
+    id: "unjeong-gajaeulro", zone: "운정 가람·와동", name: "GS25 운정가재울로점",
     shortTime: "근무 거의 없음 · 목 09~10시", typeHours: "GS1타입 / 24시간", contractEnd: "2028-05-30",
     sales: "1,403천원", margin: "27.1%", profit: "-1,795천원", profitNeg: true,
     concepts: ["카페25", "군고구마", "배달/픽업"],
@@ -910,7 +983,7 @@ const STORES = [
     address: "경기 파주시 가재울로 99-38", mapUrl: "https://place.map.kakao.com/1955241350"
   },
   {
-    id: "sangjiseok-jeil", zone: "상지석", name: "GS25 상지석제일점", manager: "김경남",
+    id: "sangjiseok-jeil", zone: "상지석", name: "GS25 상지석제일점",
     shortTime: "남 06~14 / 여 14~00", typeHours: "GS1타입 / 18시간 (24시 미운영)", contractEnd: "2031-09-18",
     sales: "1,866천원", margin: "27.5%", profit: "178천원", profitNeg: false,
     concepts: ["카페25", "군고구마"],
@@ -920,7 +993,7 @@ const STORES = [
     address: "경기 파주시 운정역길 130", mapUrl: "https://place.map.kakao.com/2084895353"
   },
   {
-    id: "unjeong-sangjiseokgil", zone: "상지석", name: "GS25 운정상지석길점", manager: "김경남",
+    id: "unjeong-sangjiseokgil", zone: "상지석", name: "GS25 운정상지석길점",
     shortTime: "06~23시", typeHours: "GS1타입 / 17시간", contractEnd: "2030-06-18",
     sales: "1,071천원", margin: "27.4%", profit: "-34천원", profitNeg: true,
     concepts: ["카페25", "군고구마", "즉석어묵", "라면조리기", "배달/픽업"],
@@ -930,7 +1003,7 @@ const STORES = [
     address: "경기 파주시 상지석길 133", mapUrl: "https://place.map.kakao.com/39964950"
   },
   {
-    id: "yadang-chowon", zone: "야당", name: "GS25 야당초원점", manager: "윤도환",
+    id: "yadang-chowon", zone: "야당", name: "GS25 야당초원점",
     shortTime: "수·목·금 오전 / 당분간 화", typeHours: "GS2타입 / 24시간", contractEnd: "2027-07-06 ('27년 재계약 대상점)",
     sales: "2,533천원", margin: "26.4%", profit: "2,127천원", profitNeg: false,
     concepts: ["카페25", "치킨25", "호빵", "군고구마", "배달/픽업"],
@@ -940,7 +1013,7 @@ const STORES = [
     address: "경기 파주시 운정4길 98", mapUrl: "https://place.map.kakao.com/1884543155"
   },
   {
-    id: "yadang-myeongdong", zone: "야당", name: "GS25 야당명동점", manager: "윤도환",
+    id: "yadang-myeongdong", zone: "야당", name: "GS25 야당명동점",
     shortTime: "16시 이후", typeHours: "GS3타입 / 24시간", contractEnd: "2028-01-23",
     sales: "3,273천원", margin: "29.4%", profit: "7,808천원", profitNeg: false,
     concepts: ["카페25"],
@@ -950,7 +1023,7 @@ const STORES = [
     address: "경기 파주시 경의로 1080", mapUrl: "https://place.map.kakao.com/27498525"
   },
   {
-    id: "yadang-herium", zone: "야당", name: "GS25 야당헤리움점", manager: "김경남",
+    id: "yadang-herium", zone: "야당", name: "GS25 야당헤리움점",
     shortTime: "08~16시 (10:30*)", typeHours: "GS2타입 / 24시간", contractEnd: "2027-02-07 ('27년 재계약 대상점)",
     sales: "2,376천원", margin: "26.5%", profit: "3,446천원", profitNeg: false,
     concepts: ["카페25", "픽업만"],
@@ -960,7 +1033,7 @@ const STORES = [
     address: "경기 파주시 경의로 1030", mapUrl: "https://place.map.kakao.com/948004725"
   },
   {
-    id: "yadang-yumiearth", zone: "야당", name: "GS25 야당유미어스점", manager: "윤도환",
+    id: "yadang-yumiearth", zone: "야당", name: "GS25 야당유미어스점",
     shortTime: "16시 이후 (수 제외)", typeHours: "GS2타입 / 24시간", contractEnd: "2029-09-29",
     sales: "2,082천원", margin: "28.2%", profit: "2,554천원", profitNeg: false,
     concepts: ["카페25", "치킨25", "군고구마", "배달/픽업"],
@@ -1001,6 +1074,8 @@ function updateSummary() {
   document.getElementById("doneCount").textContent = doneCount;
   document.getElementById("progressFill").style.width = ((doneCount / STORES.length) * 100).toFixed(1) + "%";
   document.getElementById("remainText").textContent = remain === 0 ? "14곳 모두 완료!" : `미방문 ${remain}곳 남음`;
+  const pendingMemoCount = countPendingMemos();
+  document.getElementById("allMemosBtnLabel").textContent = pendingMemoCount > 0 ? `전체 메모 ${pendingMemoCount}` : "전체 메모";
   const issueCount = STORES.filter(s => s.hasKeyIssue).length;
   document.querySelectorAll("#filterChips .chip").forEach(ch => {
     const f = ch.dataset.filter;
@@ -1020,10 +1095,9 @@ function renderList() {
     if (currentFilter === "todo" && done) return false;
     if (currentFilter === "done" && !done) return false;
     if (currentFilter === "issue" && !s.hasKeyIssue) return false;
-    if (["김경남", "윤도환", "김유리"].includes(currentFilter) && s.manager !== currentFilter) return false;
     if (q) {
       const memosText = getMemoList(s.id).map(m => m.text).join(" ");
-      const hay = `${s.name} ${s.zone} ${s.manager} ${s.shortTime} ${s.owner} ${s.issue} ${s.address} ${memosText}`.toLowerCase();
+      const hay = `${s.name} ${s.zone} ${s.shortTime} ${s.owner} ${s.issue} ${s.address} ${memosText}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1093,7 +1167,7 @@ function renderList() {
 
     const sub = document.createElement("div");
     sub.className = "store-sub";
-    sub.innerHTML = `<span>${s.shortTime}</span><span class="sep">·</span><span>${s.manager}</span>`;
+    sub.textContent = s.shortTime;
     main.appendChild(top);
     main.appendChild(sub);
 
@@ -1172,7 +1246,7 @@ function openDetail(storeId) {
   activeStoreId = storeId;
 
   document.getElementById("dTitle").textContent = s.name;
-  document.getElementById("dSub").textContent = `${s.zone} · 담당 ${s.manager} · ${s.typeHours} · ${s.address}`;
+  document.getElementById("dSub").textContent = `${s.zone} · ${s.typeHours} · ${s.address}`;
   document.getElementById("dMapBtn").href = s.mapUrl;
 
   document.getElementById("dSales").textContent = s.sales;
@@ -1317,16 +1391,110 @@ resetBtn.addEventListener("click", () => {
   }, 4000);
 });
 
-const copyTodoBtn = document.getElementById("copyTodoBtn");
-copyTodoBtn.addEventListener("click", () => {
-  const todos = STORES.filter(s => !isDone(s)).map(s => `- ${s.name} (${s.shortTime})`);
-  const txt = todos.length ? `미방문 점포 ${todos.length}곳:\n` + todos.join("\n") : "14곳 모두 방문 완료!";
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => {
-      copyTodoBtn.querySelector("span").textContent = "복사됨!";
-      setTimeout(() => { copyTodoBtn.querySelector("span").textContent = "미방문 복사"; }, 1800);
-    });
+function getPendingMemoGroups() {
+  const groups = [];
+  STORES.forEach(store => {
+    const items = getMemoList(store.id).filter(m => !m.done);
+    if (items.length > 0) groups.push({ store, items });
+  });
+  return groups;
+}
+
+function countPendingMemos() {
+  return getPendingMemoGroups().reduce((n, g) => n + g.items.length, 0);
+}
+
+function renderAllMemos() {
+  const bodyEl = document.getElementById("allMemoBody");
+  const subEl = document.getElementById("allMemoSub");
+  const groups = getPendingMemoGroups();
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+
+  subEl.textContent = total > 0 ? `미실행 ${total}건 · ${groups.length}곳` : "";
+  bodyEl.innerHTML = "";
+
+  if (groups.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "allmemo-empty";
+    empty.innerHTML = "미실행 메모가 없어<small>점포 상세에서 메모를 추가할 수 있어</small>";
+    bodyEl.appendChild(empty);
+    return;
   }
+
+  groups.forEach(({ store, items }) => {
+    const group = document.createElement("div");
+    group.className = "memo-group";
+
+    const head = document.createElement("div");
+    head.className = "memo-group-head";
+
+    const storeBtn = document.createElement("button");
+    storeBtn.type = "button";
+    storeBtn.className = "memo-store-btn";
+    storeBtn.innerHTML = `<span></span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>`;
+    storeBtn.querySelector("span").textContent = store.name;
+    storeBtn.setAttribute("aria-label", store.name + " 상세 보기");
+    storeBtn.addEventListener("click", () => {
+      closeAllMemos();
+      openDetail(store.id);
+    });
+
+    const count = document.createElement("span");
+    count.className = "memo-group-count";
+    count.textContent = `${items.length}건`;
+
+    head.appendChild(storeBtn);
+    head.appendChild(count);
+    group.appendChild(head);
+
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "memo-item";
+
+      const cb = document.createElement("button");
+      cb.type = "button";
+      cb.className = "check-btn";
+      cb.setAttribute("role", "checkbox");
+      cb.setAttribute("aria-checked", "false");
+      cb.setAttribute("aria-label", `${store.name} 메모 완료: ${item.text}`);
+      cb.innerHTML = `<span class="check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>`;
+      cb.addEventListener("click", () => {
+        const cur = getMemoList(store.id);
+        const target = cur.find(x => x.id === item.id);
+        if (!target) return;
+        target.done = true;
+        saveMemoList(store.id, cur);
+        renderAllMemos();
+        renderList();
+        if (activeStoreId === store.id) syncDetailMemos();
+      });
+
+      const txt = document.createElement("span");
+      txt.className = "memo-item-text";
+      txt.textContent = item.text;
+
+      row.appendChild(cb);
+      row.appendChild(txt);
+      group.appendChild(row);
+    });
+
+    bodyEl.appendChild(group);
+  });
+}
+
+function openAllMemos() {
+  renderAllMemos();
+  document.getElementById("allMemoBackdrop").classList.add("open");
+}
+
+function closeAllMemos() {
+  document.getElementById("allMemoBackdrop").classList.remove("open");
+}
+
+document.getElementById("allMemosBtn").addEventListener("click", openAllMemos);
+document.getElementById("closeAllMemo").addEventListener("click", closeAllMemos);
+document.getElementById("allMemoBackdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeAllMemos();
 });
 
 renderList();
