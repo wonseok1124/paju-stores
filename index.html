@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>파주 14개 점포</title>
 <style>
   :root {
@@ -25,6 +25,18 @@
     --green-bg: rgba(18, 183, 106, 0.12);
     --blue: #175CD3;
     --blue-bg: rgba(23, 92, 211, 0.10);
+    --accent: #2563EB;
+    --accent-2: #3B82F6;
+    --accent-strong: #1D4ED8;
+    --accent-soft: #EEF4FF;
+    --bar-from: #2563EB;
+    --bar-to: #3B82F6;
+    --badge-bg: #2563EB;
+    --badge-fg: #FFFFFF;
+    --hero-border: rgba(17, 18, 20, 0.06);
+    --hero-shadow: 0 4px 18px rgba(17, 18, 20, 0.04);
+    --confirm-bg: #D92D20;
+    --confirm-fg: #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -44,6 +56,18 @@
       --green-bg: rgba(50, 213, 131, 0.14);
       --blue: #84CAFF;
       --blue-bg: rgba(132, 202, 255, 0.14);
+      --accent: #60A5FA;
+      --accent-2: #3B82F6;
+      --accent-strong: #93C5FD;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --bar-from: #3B82F6;
+      --bar-to: #60A5FA;
+      --badge-bg: #60A5FA;
+      --badge-fg: #0B1220;
+      --hero-border: rgba(255, 255, 255, 0.08);
+      --hero-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --confirm-bg: #F97066;
+      --confirm-fg: #101114;
     }
   }
   * { box-sizing: border-box; }
@@ -59,7 +83,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .wrap {
     max-width: 920px;
@@ -75,13 +99,13 @@
     display: inline-block;
   }
 
+  /* Hero summary card — white card with blue accent */
   .hero {
-    background: linear-gradient(135deg, #131722 0%, #243047 100%);
-    border-radius: 0 0 22px 22px;
-    margin: 0 -16px;
-    padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 20px;
-    color: #FFFFFF;
-    overflow: hidden;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px;
+    border: 1px solid var(--hero-border);
+    box-shadow: var(--hero-shadow);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -92,79 +116,122 @@
     align-items: flex-start;
     gap: 12px;
   }
+  .hero-left {
+    min-width: 0;
+    flex: 1;
+  }
   .hero-title {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.35;
+    color: var(--quiet);
     margin: 0 0 6px;
   }
   .hero-num {
-    font-size: 36px;
-    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 38px;
+    font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.02em;
     margin: 0;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-num .num-accent {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
   }
   .hero-num .unit {
-    font-size: 20px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.72);
-    margin-left: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--quiet);
   }
   .hero-actions {
     display: flex;
+    flex-direction: column;
     gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    width: 132px;
+    flex-shrink: 0;
   }
   .hero-btn {
     appearance: none;
     border: 0;
-    border-radius: 999px;
-    padding: 0 14px;
+    border-radius: 12px;
+    padding: 0 10px;
+    width: 100%;
     height: 38px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 120ms ease-out;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out;
   }
+  .hero-btn .glyph { width: 15px; height: 15px; }
   .hero-btn:active { transform: scale(0.97); }
-  .hero-btn.ghost {
-    background: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
+  .hero-btn.memo {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
   }
-  .hero-btn.ghost.confirming {
-    background: #D92D20;
-    color: #FFFFFF;
+  .hero-btn.reset {
+    background: var(--fill);
+    color: var(--quiet);
+    font-weight: 600;
   }
-  .hero-btn.solid {
-    background: #FFFFFF;
-    color: #111214;
+  .hero-btn.reset.confirming {
+    background: var(--confirm-bg);
+    color: var(--confirm-fg);
   }
+  .memo-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .memo-badge.show { display: inline-flex; }
   .progress-track {
     width: 100%;
     height: 8px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.20);
+    background: var(--fill);
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
     border-radius: 999px;
-    background: #FFFFFF;
-    transition: width 200ms ease-out;
+    background: linear-gradient(90deg, var(--bar-from), var(--bar-to));
+    transition: width 220ms ease-out;
   }
   .hero-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.74);
+    gap: 8px;
+    margin-top: -4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .hero-meta .pct {
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
   }
 
   .controls {
@@ -653,8 +720,41 @@
     color: var(--quiet);
     flex-shrink: 0;
   }
+  .memo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .memo-section + .memo-section {
+    padding-top: 16px;
+    border-top: 1px solid var(--hero-border);
+  }
+  .memo-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .memo-section-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .memo-section-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .memo-empty-note {
+    font-size: 13px;
+    color: var(--faint);
+    padding: 6px 4px;
+  }
   .allmemo-empty {
-    padding: 40px 16px;
+    padding: 28px 16px;
     text-align: center;
     color: var(--quiet);
     font-size: 14px;
@@ -725,14 +825,6 @@
     cursor: pointer;
   }
   .popup-ok-btn:active { transform: scale(0.98); }
-  @media (min-width: 720px) {
-    body { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
-    .hero {
-      margin: 0;
-      padding: 20px;
-      border-radius: 20px;
-    }
-  }
 </style>
 </head>
 <body>
@@ -753,28 +845,30 @@
 </svg>
 
 <div class="wrap">
-  <section class="hero">
+  <section class="hero" aria-label="방문 현황 요약">
     <div class="hero-top">
-      <div>
+      <div class="hero-left">
         <p class="hero-title">파주 담당 점포 방문 현황</p>
-        <p class="hero-num"><span id="doneCount">0</span><span class="unit">/ 14곳</span></p>
+        <p class="hero-num"><span class="num-accent" id="doneCount">0</span><span class="unit">/ 14곳</span></p>
       </div>
       <div class="hero-actions">
-        <button type="button" class="hero-btn ghost" id="resetBtn">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
-          <span>전체 체크 해제</span>
-        </button>
-        <button type="button" class="hero-btn solid" id="allMemosBtn">
+        <button type="button" class="hero-btn memo" id="allMemosBtn" aria-haspopup="dialog">
           <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span id="allMemosBtnLabel">전체 메모</span>
+          <span class="memo-badge" id="allMemosBadge" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="hero-btn reset" id="resetBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+          <span id="resetBtnLabel">체크 해제</span>
         </button>
       </div>
     </div>
-    <div class="progress-track">
+    <div class="progress-track" id="progressTrack" role="progressbar" aria-label="방문 완료율" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0">
       <div class="progress-fill" id="progressFill" style="width: 0%"></div>
     </div>
     <div class="hero-meta">
-      <span id="remainText">미방문 14곳</span>
+      <span id="remainText">미방문 14곳 남음</span>
+      <span class="pct" id="progressPct">0%</span>
     </div>
   </section>
 
@@ -1068,14 +1162,34 @@ function saveMemoList(storeId, list) {
   else localStorage.setItem("memo_list_" + storeId, JSON.stringify(list));
 }
 
+function getCommonMemoList() {
+  const raw = localStorage.getItem("common_memo_list");
+  if (raw) {
+    try { const arr = JSON.parse(raw); if (Array.isArray(arr)) return arr; } catch (e) {}
+  }
+  return [];
+}
+function saveCommonMemoList(list) {
+  if (list.length === 0) localStorage.removeItem("common_memo_list");
+  else localStorage.setItem("common_memo_list", JSON.stringify(list));
+}
+
 function updateSummary() {
   const doneCount = STORES.filter(isDone).length;
   const remain = STORES.length - doneCount;
+  const pctRaw = (doneCount / STORES.length) * 100;
   document.getElementById("doneCount").textContent = doneCount;
-  document.getElementById("progressFill").style.width = ((doneCount / STORES.length) * 100).toFixed(1) + "%";
+  document.getElementById("progressFill").style.width = pctRaw.toFixed(1) + "%";
+  const track = document.getElementById("progressTrack");
+  if (track) track.setAttribute("aria-valuenow", String(doneCount));
+  document.getElementById("progressPct").textContent = Math.round(pctRaw) + "%";
   document.getElementById("remainText").textContent = remain === 0 ? "14곳 모두 완료!" : `미방문 ${remain}곳 남음`;
   const pendingMemoCount = countPendingMemos();
-  document.getElementById("allMemosBtnLabel").textContent = pendingMemoCount > 0 ? `전체 메모 ${pendingMemoCount}` : "전체 메모";
+  const badge = document.getElementById("allMemosBadge");
+  if (badge) {
+    badge.textContent = pendingMemoCount > 99 ? "99+" : String(pendingMemoCount);
+    badge.classList.toggle("show", pendingMemoCount > 0);
+  }
   const issueCount = STORES.filter(s => s.hasKeyIssue).length;
   document.querySelectorAll("#filterChips .chip").forEach(ch => {
     const f = ch.dataset.filter;
@@ -1366,13 +1480,14 @@ clearSearch.addEventListener("click", () => {
 });
 
 const resetBtn = document.getElementById("resetBtn");
+const resetBtnLabel = document.getElementById("resetBtnLabel");
 resetBtn.addEventListener("click", () => {
   if (undoSnapshot) {
     STORES.forEach(s => setDone(s.id, undoSnapshot[s.id]));
     undoSnapshot = null;
     clearTimeout(resetTimer);
     resetBtn.classList.remove("confirming");
-    resetBtn.querySelector("span").textContent = "전체 체크 해제";
+    resetBtnLabel.textContent = "체크 해제";
     renderList();
     return;
   }
@@ -1382,12 +1497,12 @@ resetBtn.addEventListener("click", () => {
   renderList();
   undoSnapshot = snap;
   resetBtn.classList.add("confirming");
-  resetBtn.querySelector("span").textContent = "되돌리기";
+  resetBtnLabel.textContent = "되돌리기";
   clearTimeout(resetTimer);
   resetTimer = setTimeout(() => {
     undoSnapshot = null;
     resetBtn.classList.remove("confirming");
-    resetBtn.querySelector("span").textContent = "전체 체크 해제";
+    resetBtnLabel.textContent = "체크 해제";
   }, 4000);
 });
 
@@ -1400,25 +1515,164 @@ function getPendingMemoGroups() {
   return groups;
 }
 
-function countPendingMemos() {
+function countPendingMemoGroups() {
   return getPendingMemoGroups().reduce((n, g) => n + g.items.length, 0);
 }
 
-function renderAllMemos() {
-  const bodyEl = document.getElementById("allMemoBody");
-  const subEl = document.getElementById("allMemoSub");
+function countPendingCommonMemos() {
+  return getCommonMemoList().filter(m => !m.done).length;
+}
+
+function countPendingMemos() {
+  return countPendingCommonMemos() + countPendingMemoGroups();
+}
+
+let commonMemoDraft = "";
+
+function addCommonMemoItem() {
+  const inp = document.getElementById("commonMemoInput");
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  const cur = getCommonMemoList();
+  cur.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, done: false });
+  saveCommonMemoList(cur);
+  commonMemoDraft = "";
+  renderAllMemos(true);
+  renderList();
+}
+
+function renderCommonMemoSection() {
+  const section = document.createElement("section");
+  section.className = "memo-section";
+  section.setAttribute("aria-label", "공통업무 메모");
+
+  const list = getCommonMemoList();
+  const pending = list.filter(m => !m.done).length;
+
+  const head = document.createElement("div");
+  head.className = "memo-section-head";
+  const title = document.createElement("h3");
+  title.className = "memo-section-title";
+  title.textContent = "📌 공통업무 메모";
+  const count = document.createElement("span");
+  count.className = "memo-section-count";
+  count.textContent = list.length === 0 ? "" : (pending > 0 ? `미실행 ${pending}건` : "모두 완료");
+  head.appendChild(title);
+  head.appendChild(count);
+  section.appendChild(head);
+
+  const block = document.createElement("div");
+  block.className = "memo-group";
+
+  const addRow = document.createElement("div");
+  addRow.className = "memo-add-row";
+
+  const input = document.createElement("input");
+  input.id = "commonMemoInput";
+  input.className = "memo-input";
+  input.type = "text";
+  input.placeholder = "공통업무 입력 후 추가";
+  input.setAttribute("aria-label", "공통업무 메모 입력");
+  input.value = commonMemoDraft;
+  input.addEventListener("input", () => { commonMemoDraft = input.value; });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); addCommonMemoItem(); }
+  });
+
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.id = "commonMemoAddBtn";
+  addBtn.className = "memo-add-btn";
+  addBtn.textContent = "추가";
+  addBtn.addEventListener("click", addCommonMemoItem);
+
+  addRow.appendChild(input);
+  addRow.appendChild(addBtn);
+  block.appendChild(addRow);
+
+  const listEl = document.createElement("div");
+  listEl.className = "memo-list";
+  listEl.id = "commonMemoList";
+
+  if (list.length === 0) {
+    const note = document.createElement("div");
+    note.className = "memo-empty-note";
+    note.textContent = "등록된 공통업무 메모가 없어";
+    listEl.appendChild(note);
+  } else {
+    list.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "memo-item" + (item.done ? " done" : "");
+
+      const cb = document.createElement("button");
+      cb.type = "button";
+      cb.className = "check-btn";
+      cb.setAttribute("role", "checkbox");
+      cb.setAttribute("aria-checked", item.done ? "true" : "false");
+      cb.setAttribute("aria-label", "공통업무 완료: " + item.text);
+      cb.innerHTML = `<span class="check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>`;
+      cb.addEventListener("click", () => {
+        const cur = getCommonMemoList();
+        const target = cur.find(x => x.id === item.id);
+        if (target) target.done = !target.done;
+        saveCommonMemoList(cur);
+        renderAllMemos();
+        renderList();
+      });
+
+      const txt = document.createElement("span");
+      txt.className = "memo-item-text";
+      txt.textContent = item.text;
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "memo-del-btn";
+      del.setAttribute("aria-label", "공통업무 메모 삭제: " + item.text);
+      del.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>`;
+      del.addEventListener("click", () => {
+        saveCommonMemoList(getCommonMemoList().filter(x => x.id !== item.id));
+        renderAllMemos();
+        renderList();
+      });
+
+      row.appendChild(cb);
+      row.appendChild(txt);
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+  }
+  block.appendChild(listEl);
+  section.appendChild(block);
+  return section;
+}
+
+function renderStoreMemoSection() {
+  const section = document.createElement("section");
+  section.className = "memo-section";
+  section.setAttribute("aria-label", "점포별 미실행 메모");
+
   const groups = getPendingMemoGroups();
   const total = groups.reduce((n, g) => n + g.items.length, 0);
 
-  subEl.textContent = total > 0 ? `미실행 ${total}건 · ${groups.length}곳` : "";
-  bodyEl.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "memo-section-head";
+  const title = document.createElement("h3");
+  title.className = "memo-section-title";
+  title.textContent = "🏪 점포별 미실행 메모";
+  const count = document.createElement("span");
+  count.className = "memo-section-count";
+  count.textContent = total > 0 ? `미실행 ${total}건 · ${groups.length}곳` : "";
+  head.appendChild(title);
+  head.appendChild(count);
+  section.appendChild(head);
 
   if (groups.length === 0) {
     const empty = document.createElement("div");
     empty.className = "allmemo-empty";
-    empty.innerHTML = "미실행 메모가 없어<small>점포 상세에서 메모를 추가할 수 있어</small>";
-    bodyEl.appendChild(empty);
-    return;
+    empty.innerHTML = "점포별 미실행 메모가 없어<small>점포 상세에서 메모를 추가할 수 있어</small>";
+    section.appendChild(empty);
+    return section;
   }
 
   groups.forEach(({ store, items }) => {
@@ -1478,11 +1732,36 @@ function renderAllMemos() {
       group.appendChild(row);
     });
 
-    bodyEl.appendChild(group);
+    section.appendChild(group);
   });
+
+  return section;
+}
+
+function renderAllMemos(focusCommonInput) {
+  const bodyEl = document.getElementById("allMemoBody");
+  const subEl = document.getElementById("allMemoSub");
+  const commonPending = countPendingCommonMemos();
+  const groups = getPendingMemoGroups();
+  const storeTotal = groups.reduce((n, g) => n + g.items.length, 0);
+  const total = commonPending + storeTotal;
+
+  subEl.textContent = total > 0
+    ? `미실행 ${total}건 · 공통 ${commonPending}건 · 점포 ${storeTotal}건`
+    : "미실행 메모가 없어";
+
+  bodyEl.innerHTML = "";
+  bodyEl.appendChild(renderCommonMemoSection());
+  bodyEl.appendChild(renderStoreMemoSection());
+
+  if (focusCommonInput) {
+    const inp = document.getElementById("commonMemoInput");
+    if (inp) inp.focus();
+  }
 }
 
 function openAllMemos() {
+  commonMemoDraft = "";
   renderAllMemos();
   document.getElementById("allMemoBackdrop").classList.add("open");
 }
