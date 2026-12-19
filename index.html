@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>파주 14개 점포</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --red: #D92D20;
+    --red-bg: rgba(217, 45, 32, 0.10);
+    --amber: #B54708;
+    --amber-bg: rgba(247, 144, 9, 0.14);
+    --green: #067647;
+    --green-bg: rgba(18, 183, 106, 0.12);
+    --blue: #175CD3;
+    --blue-bg: rgba(23, 92, 211, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #F97066;
+      --red-bg: rgba(249, 112, 102, 0.15);
+      --amber: #FDB022;
+      --amber-bg: rgba(253, 176, 34, 0.15);
+      --green: #32D583;
+      --green-bg: rgba(50, 213, 131, 0.14);
+      --blue: #84CAFF;
+      --blue-bg: rgba(132, 202, 255, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #131722 0%, #243047 100%);
+    border-radius: 20px;
+    padding: 20px;
+    color: #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 6px;
+  }
+  .hero-num {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .hero-num .unit {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    margin-left: 4px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .hero-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 14px;
+    height: 38px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+  }
+  .hero-btn:active { transform: scale(0.97); }
+  .hero-btn.ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+  .hero-btn.ghost.confirming {
+    background: #D92D20;
+    color: #FFFFFF;
+  }
+  .hero-btn.solid {
+    background: #FFFFFF;
+    color: #111214;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.20);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #FFFFFF;
+    transition: width 200ms ease-out;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .controls {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-box .glyph {
+    position: absolute;
+    left: 14px;
+    color: var(--quiet);
+    pointer-events: none;
+  }
+  .search-input {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 0 40px 0 40px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus { box-shadow: 0 0 0 2px var(--key); }
+  .clear-search {
+    position: absolute;
+    right: 6px;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .clear-search.show { display: inline-flex; }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 36px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .list-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .zone-header {
+    padding: 12px 12px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .zone-header:first-child { padding-top: 8px; }
+  .zone-header .glyph { width: 14px; height: 14px; }
+
+  .empty-state {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+  .store-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 14px;
+    min-height: 60px;
+    cursor: pointer;
+    transition: background 120ms ease-out, transform 120ms ease-out;
+  }
+  .store-row:active {
+    background: var(--fill);
+    transform: scale(0.99);
+  }
+  .check-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 8px;
+    margin: -4px 0 -4px -4px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 1.5px solid var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-key);
+    transition: background 150ms ease-out, border-color 150ms ease-out;
+  }
+  .check-btn[aria-checked="true"] .check-box {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .check-box .glyph {
+    width: 15px;
+    height: 15px;
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+  }
+  .check-btn[aria-checked="true"] .check-box .glyph { opacity: 1; }
+
+  .store-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .store-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .store-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .store-row.done .store-name {
+    color: var(--quiet);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+  .tag.red { background: var(--red-bg); color: var(--red); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+  .tag.blue { background: var(--blue-bg); color: var(--blue); }
+  .tag.neutral { background: var(--fill); color: var(--quiet); }
+
+  .store-sub {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .store-sub .sep { color: var(--faint); }
+  .row-chevron {
+    color: var(--faint);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 720px) {
+    .list-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 10px;
+    }
+    .zone-header, .empty-state {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 720px) {
+    .backdrop { align-items: center; padding: 24px; }
+  }
+  .sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 600px;
+    max-height: 88vh;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (min-width: 720px) {
+    .sheet { border-radius: 22px; max-height: 84vh; }
+  }
+  .sheet-head {
+    padding: 18px 18px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sheet-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .sheet-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .close-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-body {
+    padding: 0 18px calc(22px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sheet-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    height: 44px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    flex: 1;
+    min-width: 130px;
+    transition: transform 120ms ease-out;
+  }
+  .action-btn:active { transform: scale(0.97); }
+  .action-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .action-btn.secondary {
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kpi-box {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .kpi-val.neg { color: var(--blue); }
+
+  .info-block {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .info-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .concept-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .memo-add-row {
+    display: flex;
+    gap: 8px;
+  }
+  .memo-input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 0 12px;
+    outline: none;
+  }
+  .memo-input::placeholder { color: var(--faint); }
+  .memo-input:focus { box-shadow: 0 0 0 2px var(--key); }
+  .memo-add-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 42px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .memo-add-btn:active { transform: scale(0.97); }
+  .memo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .memo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 4px 6px 4px 4px;
+    min-height: 44px;
+  }
+  .memo-item .check-btn {
+    margin: 0;
+    padding: 8px;
+  }
+  .memo-item-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .memo-item.done .memo-item-text {
+    color: var(--quiet);
+    text-decoration: line-through;
+  }
+  .memo-del-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--faint);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .memo-del-btn:active { background: var(--fill); color: var(--red); }
+
+  .popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .popup-backdrop.open { display: flex; }
+  .popup-card {
+    background: var(--card);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 75vh;
+  }
+  .popup-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .popup-head .glyph { color: var(--amber); width: 20px; height: 20px; }
+  .popup-sub {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: -8px;
+  }
+  .popup-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--fill);
+    padding: 8px;
+    border-radius: 14px;
+  }
+  .popup-ok-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    height: 46px;
+    cursor: pointer;
+  }
+  .popup-ok-btn:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="glyph-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="hero-title">파주 담당 점포 방문 현황</p>
+        <p class="hero-num"><span id="doneCount">0</span><span class="unit">/ 14곳</span></p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn ghost" id="resetBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+          <span>전체 체크 해제</span>
+        </button>
+        <button type="button" class="hero-btn solid" id="copyTodoBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+          <span>미방문 복사</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="hero-meta">
+      <span id="remainText">미방문 14곳</span>
+      <span>권역·거리 가까운 순 · 눌러서 상세·메모</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="점포명, 경영주, 이슈 검색">
+      <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="chips" id="filterChips">
+      <button type="button" class="chip active" data-filter="all">전체 14</button>
+      <button type="button" class="chip" data-filter="todo">미방문</button>
+      <button type="button" class="chip" data-filter="done">완료</button>
+      <button type="button" class="chip" data-filter="issue">이슈·재계약</button>
+      <button type="button" class="chip" data-filter="김경남">김경남</button>
+      <button type="button" class="chip" data-filter="윤도환">윤도환</button>
+      <button type="button" class="chip" data-filter="김유리">김유리</button>
+    </div>
+  </section>
+
+  <section class="list-card" id="storeList"></section>
+</div>
+
+<div class="backdrop" id="detailBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet" id="detailSheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="dTitle"></h2>
+        <p class="sheet-sub" id="dSub"></p>
+      </div>
+      <button type="button" class="close-btn" id="closeDetail" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-actions">
+        <button type="button" class="action-btn primary" id="dToggleBtn"></button>
+        <a class="action-btn secondary" id="dMapBtn" target="_blank" rel="noopener">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          <span>카카오맵</span>
+        </a>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+          <span>방문 체크 메모</span>
+        </div>
+        <div class="memo-add-row">
+          <input id="memoInput" class="memo-input" type="text" placeholder="챙길 일 입력 후 추가">
+          <button type="button" id="memoAddBtn" class="memo-add-btn">추가</button>
+        </div>
+        <div class="memo-list" id="dMemoList"></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">일매출</div>
+          <div class="kpi-val" id="dSales"></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">매익률</div>
+          <div class="kpi-val" id="dMargin"></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">공헌이익</div>
+          <div class="kpi-val" id="dProfit"></div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+          <span>경영주 근무시간 · 정보</span>
+        </div>
+        <div class="info-text" id="dOwner"></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
+          <span>이슈 · 특이사항</span>
+        </div>
+        <div class="info-text" id="dIssue"></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-tag"></use></svg>
+          <span>차별화 컨셉 · 지원금 · 계약</span>
+        </div>
+        <div class="concept-list" id="dConcepts"></div>
+        <div class="info-text" id="dSupport" style="margin-top:4px;"></div>
+        <div class="info-text" id="dContract" style="color:var(--quiet);font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="popup-backdrop" id="memoPopupBackdrop" role="dialog" aria-modal="true">
+  <div class="popup-card">
+    <div class="popup-head">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+      <span id="popupStoreName">방문 메모</span>
+    </div>
+    <div class="popup-sub">이 점포에 적어 둔 메모가 있어!</div>
+    <div class="popup-list" id="popupMemoList"></div>
+    <button type="button" class="popup-ok-btn" id="popupCloseBtn">확인</button>
+  </div>
+</div>
+
+<script>
+const STORES = [
+  {
+    id: "unjeong-byeolsup", zone: "운정 가람·와동", name: "GS25 운정별숲점", manager: "윤도환",
+    shortTime: "평일 오전 (~12시) · 수 선호", typeHours: "GS2타입 / 24시간", contractEnd: "2027-11-29 ('27년 재계약 대상점)",
+    sales: "1,676천원", margin: "26.9%", profit: "288천원", profitNeg: false,
+    concepts: ["카페25", "호빵", "군고구마", "배달/픽업"],
+    owner: "평일 오전 근무, 발주(따님/차수빈 실운영자). 명의자(야당금강점 실운영주)와 모녀 관계. 양수도 후 차수빈 경영주는 야당금강점 근무 예정",
+    issue: "CU 출점 후 매출 급락으로 '26년 12월부 양수도 요청(내용증명 수취, 위약금 약 9,601천원 100% 납부 의사, 정산금 7,900천원 구인 중). 12월 양수도 불가 시 24시 미운영 전환 요구 중이나 동일 상권 내 유일한 24시 점포라 전환 어려움(힐데스 24시간·별숲 미영업 전환 고려)",
+    support: "월정률 5%", badges: [{ text: "양수도 진행", cls: "red" }], hasKeyIssue: true,
+    address: "경기 파주시 가람로134번길 24", mapUrl: "https://place.map.kakao.com/802045829"
+  },
+  {
+    id: "unjeong-hildes", zone: "운정 가람·와동", name: "GS25 운정힐데스점", manager: "윤도환",
+    shortTime: "평일 오전~15시 (12:30*)", typeHours: "GS2타입 / 18시간", contractEnd: "2029-07-29",
+    sales: "1,817천원", margin: "27.2%", profit: "1,096천원", profitNeg: false,
+    concepts: ["카페25", "치킨25", "배달/픽업"],
+    owner: "평일 오전~오후 3시 근무(남편분은 다른 일). 본부 우호도 매우 높으나 운영능력 및 퀵커머스 운영 미흡. 빠른 양수도 불가 시 여름까지 운영 계획 있음",
+    issue: "높은 임대료·CU 출점·상권 쇠락으로 매출 급락. S&B 추진 중 임대인(타부문 다점포 경영주) 반발로 무산 → 경영주가 본부 귀책 주장하며 위약금 면제 양수도 요구 중(양수도 진행 필요, 법률자문 소통 중)",
+    support: "월정액 600,000원", badges: [{ text: "양수도·법률자문", cls: "red" }], hasKeyIssue: true,
+    address: "경기 파주시 가람로134번길 53", mapUrl: "https://place.map.kakao.com/1485403262"
+  },
+  {
+    id: "unjeong-gentle", zone: "운정 가람·와동", name: "GS25 운정젠틀점", manager: "윤도환",
+    shortTime: "15:30까지 / 남(야간)", typeHours: "GS2타입 / 24시간", contractEnd: "2030-03-17",
+    sales: "1,767천원", margin: "22.7%", profit: "-1,624천원", profitNeg: true,
+    concepts: ["카페25"],
+    owner: "남(야간) 근무. 문해진 경영주 부부 운영(본부 우호도 양호, 과거 잠원아이비점 운영 경험). 고령으로 퀵커머스 불가, 女경영주 시력 손상으로 시스템 활용 불가",
+    issue: "'26년 4년 재계약 완료(2년 경과 후 요청 시 위약금 없는 양수도 가능 협의). 운정미소점 폐점(S&B) 및 운정신도시점 오픈 후 매출 안 오르면 '26년 12월 24시간 미운영 전환 협의 완료",
+    support: "월정액 3,300,000원", badges: [{ text: "24시 전환협의", cls: "amber" }], hasKeyIssue: true,
+    address: "경기 파주시 가람로51번길 13", mapUrl: "https://place.map.kakao.com/1770835309"
+  },
+  {
+    id: "unjeong-sarang", zone: "운정 가람·와동", name: "GS25 운정사랑점", manager: "김유리",
+    shortTime: "시간 무관 (18h 부부)", typeHours: "GS1타입 / 18시간", contractEnd: "2030-09-29",
+    sales: "1,123천원", margin: "29.3%", profit: "-167천원", profitNeg: true,
+    concepts: ["카페25", "픽업"],
+    owner: "근무시간 미기재. 류무현 경영주와 배우자가 18시간 운영 중",
+    issue: "특이 이슈 없음. 장보기 행사 지속 진행 중",
+    support: "월정률 14%", badges: [], hasKeyIssue: false,
+    address: "경기 파주시 소리천로 203", mapUrl: "https://place.map.kakao.com/191535026"
+  },
+  {
+    id: "unjeong-sarabang", zone: "운정 가람·와동", name: "GS25 운정사라방점", manager: "김경남",
+    shortTime: "평일 14~22시", typeHours: "GS2타입 / 24시간", contractEnd: "2028-09-23",
+    sales: "1,554천원", margin: "28.1%", profit: "-1,918천원", profitNeg: true,
+    concepts: ["카페25", "군고구마", "배달/픽업"],
+    owner: "평일 14~22시 근무(김민정 경영주 실운영 및 발주). 친절·청결 매우 우수, 확대 진열·행사 준비는 다소 미흡하나 본부 우호도 양호",
+    issue: "'25년 9월 양수도 점포(이전 경영주 계수 조작 이슈 있었으나 현재 이상 없음). 점두 사이드 목재 테라스 보수 필요하나 경영주 비용 부담으로 거부 중(입구 슬로프는 교체 완료). 장보기 운영점",
+    support: "월정액 2,538,000원", badges: [{ text: "테라스 보수이슈", cls: "amber" }], hasKeyIssue: true,
+    address: "경기 파주시 가람로21번길 25-20", mapUrl: "https://place.map.kakao.com/27498523"
+  },
+  {
+    id: "paju-garammaeul", zone: "운정 가람·와동", name: "GS25 파주가람마을점", manager: "김경남",
+    shortTime: "06~01시", typeHours: "GS1타입 / 19시간", contractEnd: "2031-09-23",
+    sales: "1,697천원", margin: "25.5%", profit: "-2,325천원 ('26.09 신규)", profitNeg: true,
+    concepts: ["카페25", "배달/픽업"],
+    owner: "06~01시 근무(오진탁 경영주 실운영 및 발주). 목금토/금토일 자체 24시간 운영. 외부 행사매대 진열 우수하나 관리지표·시스템 이해도 부족",
+    issue: "계수 조작·POS 비정상 등록 등 치팅 가능성 높아 지속 모니터링 필수(미송금 2,000천원 이하 관리 유지점). 舊 운정드림점 S&B 신규점으로 폐점 역로스 일부 12월 중 회수 협의 완료",
+    support: "월정률 4% / 일시금 60,000,000원", badges: [{ text: "모니터링", cls: "red" }], hasKeyIssue: true,
+    address: "경기 파주시 가람로21번길 52-17", mapUrl: "https://place.map.kakao.com/534262978"
+  },
+  {
+    id: "unjeong-garam", zone: "운정 가람·와동", name: "GS25 운정가람점", manager: "김경남",
+    shortTime: "평일 08~17시", typeHours: "GS2타입 / 24시간", contractEnd: "2029-10-31",
+    sales: "2,147천원", margin: "25.9%", profit: "941천원", profitNeg: false,
+    concepts: ["카페25", "치킨25", "배달/픽업"],
+    owner: "평일 08~17시 근무(배우자 김광배 실운영, 발주는 명의자 박남숙). 치킨25 우수점 및 관리능력 우수. 가족이 새꽃천사점·파주새꽃마을점 운영 중",
+    issue: "특이 이슈 없음. 학원가 상권으로 메이저데이 외부매대 진열·판촉 진행. 임대인이 임직원 출신 배우자",
+    support: "월정액 367,500원", badges: [{ text: "우수점", cls: "green" }], hasKeyIssue: false,
+    address: "경기 파주시 미래로602번길 11", mapUrl: "https://place.map.kakao.com/18819543"
+  },
+  {
+    id: "unjeong-gajaeulro", zone: "운정 가람·와동", name: "GS25 운정가재울로점", manager: "윤도환",
+    shortTime: "근무 거의 없음 · 목 09~10시", typeHours: "GS1타입 / 24시간", contractEnd: "2028-05-30",
+    sales: "1,403천원", margin: "27.1%", profit: "-1,795천원", profitNeg: true,
+    concepts: ["카페25", "군고구마", "배달/픽업"],
+    owner: "매주 목요일 09:00~10:00 1시간만 방문(점포 점착시간 거의 없음, 점장 체제). 최병철 경영주 조카이며 파주봉일천점 경영주(권혁진)와 사촌. 인근 CU운정가재울점 등 CU 다점포 운영 중",
+    issue: "과다재고 관리 필요. CU와 종량제 봉투 점간이동 이력(현재 관리 중). 모친 암 말기 병원비 지출로 최근 미송 발생 중",
+    support: "월정률 3% / 일시금 80,000,000원", badges: [{ text: "미송·과다재고", cls: "red" }], hasKeyIssue: true,
+    address: "경기 파주시 가재울로 99-38", mapUrl: "https://place.map.kakao.com/1955241350"
+  },
+  {
+    id: "sangjiseok-jeil", zone: "상지석", name: "GS25 상지석제일점", manager: "김경남",
+    shortTime: "남 06~14 / 여 14~00", typeHours: "GS1타입 / 18시간 (24시 미운영)", contractEnd: "2031-09-18",
+    sales: "1,866천원", margin: "27.5%", profit: "178천원", profitNeg: false,
+    concepts: ["카페25", "군고구마"],
+    owner: "평일 부부 맞교대 운영. 배우자(남) 06~14시 근무 및 냉장(FF/일배) 발주, 정선미 경영주(여) 14~00시 근무 및 공산품 발주",
+    issue: "'26년 재계약 완료. 9월 OSC 실외기 교체 전 7일간 전기료 과다 청구 주장(한전 확인 후 지지시스템 청구 예정). 내부 행사매대 활성화 중",
+    support: "월정률 10% / 일시금 70,000,000원", badges: [{ text: "오전 남/오후 여", cls: "neutral" }], hasKeyIssue: false,
+    address: "경기 파주시 운정역길 130", mapUrl: "https://place.map.kakao.com/2084895353"
+  },
+  {
+    id: "unjeong-sangjiseokgil", zone: "상지석", name: "GS25 운정상지석길점", manager: "김경남",
+    shortTime: "06~23시", typeHours: "GS1타입 / 17시간", contractEnd: "2030-06-18",
+    sales: "1,071천원", margin: "27.4%", profit: "-34천원", profitNeg: true,
+    concepts: ["카페25", "군고구마", "즉석어묵", "라면조리기", "배달/픽업"],
+    owner: "06~23시 근무(김준균 경영주 실운영 및 발주). 경쟁사 직영 점장 출신으로 청결·단골 관리 매우 우수. 아내 건강 문제(호전 중)로 아들이 대리 근무할 때도 있음",
+    issue: "舊 운정희망점 재오픈 점포. 2년 운영 후 폐점 시 위약금 면제 특약 有. 경영주가 아들과 운영할 24시간 고매출 점포 탐색 중으로 '27년 3자 양수도 희망(미성사 시 폐점 고려) → 예비 경영주 사전 구인 필요",
+    support: "월정률 8%", badges: [{ text: "27년 양수도 희망", cls: "amber" }], hasKeyIssue: true,
+    address: "경기 파주시 상지석길 133", mapUrl: "https://place.map.kakao.com/39964950"
+  },
+  {
+    id: "yadang-chowon", zone: "야당", name: "GS25 야당초원점", manager: "윤도환",
+    shortTime: "수·목·금 오전 / 당분간 화", typeHours: "GS2타입 / 24시간", contractEnd: "2027-07-06 ('27년 재계약 대상점)",
+    sales: "2,533천원", margin: "26.4%", profit: "2,127천원", profitNeg: false,
+    concepts: ["카페25", "치킨25", "호빵", "군고구마", "배달/픽업"],
+    owner: "수·목·금 오전 근무. 본부 우호도·서비스 마인드·운영 의지 매우 높음. 아들이 일산엘로이사랑점(GS1) 운영 중이며 신규 오픈 관심 많음",
+    issue: "내년('27년) 재계약 및 양수 이슈. 주차장 진입로 입구 그레이팅 파손 및 건물주 비협조(철판 보강했으나 미해결)로 재계약 고민 중",
+    support: "월정액 755,000원", badges: [{ text: "27년 재계약", cls: "amber" }], hasKeyIssue: true,
+    address: "경기 파주시 운정4길 98", mapUrl: "https://place.map.kakao.com/1884543155"
+  },
+  {
+    id: "yadang-myeongdong", zone: "야당", name: "GS25 야당명동점", manager: "윤도환",
+    shortTime: "16시 이후", typeHours: "GS3타입 / 24시간", contractEnd: "2028-01-23",
+    sales: "3,273천원", margin: "29.4%", profit: "7,808천원", profitNeg: false,
+    concepts: ["카페25"],
+    owner: "오후 4시 이후 근무. 본부 우호도 높고 운영능력 매우 우수. 시모/시부(전 야당하나점 경영주)가 양수도 후 당점 근무 중",
+    issue: "구형 엔드형 OSC 소음·청결 불만(교체 필요), 엔드형 OSC 사진 취합 진행 중. 주차 시 비용 발생 및 등록 불가",
+    support: "해당 없음", badges: [{ text: "OSC 교체", cls: "amber" }, { text: "주차유료", cls: "neutral" }], hasKeyIssue: true,
+    address: "경기 파주시 경의로 1080", mapUrl: "https://place.map.kakao.com/27498525"
+  },
+  {
+    id: "yadang-herium", zone: "야당", name: "GS25 야당헤리움점", manager: "김경남",
+    shortTime: "08~16시 (10:30*)", typeHours: "GS2타입 / 24시간", contractEnd: "2027-02-07 ('27년 재계약 대상점)",
+    sales: "2,376천원", margin: "26.5%", profit: "3,446천원", profitNeg: false,
+    concepts: ["카페25", "픽업만"],
+    owner: "08~16시 근무(김기웅 경영주 실운영 및 발주). 야당유미어스점 경영주 아들. 청결 관리 미흡하나 본부 우호도 양호",
+    issue: "'27년 재계약 시 영업활성화장려금(2%)·월정액(270천원) 제외 협상 예정(연 평균 정산금 약 800천원 감소, 10월 안내 완료). 장보기 실행점",
+    support: "월정액 270,000원", badges: [{ text: "27년 재계약", cls: "amber" }], hasKeyIssue: true,
+    address: "경기 파주시 경의로 1030", mapUrl: "https://place.map.kakao.com/948004725"
+  },
+  {
+    id: "yadang-yumiearth", zone: "야당", name: "GS25 야당유미어스점", manager: "윤도환",
+    shortTime: "16시 이후 (수 제외)", typeHours: "GS2타입 / 24시간", contractEnd: "2029-09-29",
+    sales: "2,082천원", margin: "28.2%", profit: "2,554천원", profitNeg: false,
+    concepts: ["카페25", "치킨25", "군고구마", "배달/픽업"],
+    owner: "근무시간 미기재(체크리스트상 16시 이후, 수 제외). 인근 야당헤리움점 경영주와 모자(母/子) 관계. 본부 우호도 매우 높고 운영능력 뛰어남",
+    issue: "별도 이슈 없음. 퀵커머스 운영 확대 및 아이스크림 다다익선 행사 진행",
+    support: "월정액 1,000,000원", badges: [{ text: "우수점", cls: "green" }], hasKeyIssue: false,
+    address: "경기 파주시 경의로 1016", mapUrl: "https://place.map.kakao.com/318874994"
+  }
+];
+
+let currentFilter = "all";
+let searchQuery = "";
+let activeStoreId = null;
+let resetTimer = null;
+let undoSnapshot = null;
+
+function isDone(store) {
+  return localStorage.getItem("visit_" + store.id) === "1";
+}
+function setDone(storeId, val) {
+  localStorage.setItem("visit_" + storeId, val ? "1" : "0");
+}
+function getMemoList(storeId) {
+  const raw = localStorage.getItem("memo_list_" + storeId);
+  if (raw) {
+    try { const a = JSON.parse(raw); if (Array.isArray(a)) return a; } catch (e) {}
+  }
+  return [];
+}
+function saveMemoList(storeId, list) {
+  if (list.length === 0) localStorage.removeItem("memo_list_" + storeId);
+  else localStorage.setItem("memo_list_" + storeId, JSON.stringify(list));
+}
+
+function updateSummary() {
+  const doneCount = STORES.filter(isDone).length;
+  const remain = STORES.length - doneCount;
+  document.getElementById("doneCount").textContent = doneCount;
+  document.getElementById("progressFill").style.width = ((doneCount / STORES.length) * 100).toFixed(1) + "%";
+  document.getElementById("remainText").textContent = remain === 0 ? "14곳 모두 완료!" : `미방문 ${remain}곳 남음`;
+  const issueCount = STORES.filter(s => s.hasKeyIssue).length;
+  document.querySelectorAll("#filterChips .chip").forEach(ch => {
+    const f = ch.dataset.filter;
+    if (f === "all") ch.textContent = `전체 ${STORES.length}`;
+    else if (f === "todo") ch.textContent = `미방문 ${remain}`;
+    else if (f === "done") ch.textContent = `완료 ${doneCount}`;
+    else if (f === "issue") ch.textContent = `이슈 ${issueCount}`;
+  });
+}
+
+function renderList() {
+  updateSummary();
+  const listEl = document.getElementById("storeList");
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = STORES.filter(s => {
+    const done = isDone(s);
+    if (currentFilter === "todo" && done) return false;
+    if (currentFilter === "done" && !done) return false;
+    if (currentFilter === "issue" && !s.hasKeyIssue) return false;
+    if (["김경남", "윤도환", "김유리"].includes(currentFilter) && s.manager !== currentFilter) return false;
+    if (q) {
+      const memosText = getMemoList(s.id).map(m => m.text).join(" ");
+      const hay = `${s.name} ${s.zone} ${s.manager} ${s.shortTime} ${s.owner} ${s.issue} ${s.address} ${memosText}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">조건에 맞는 점포가 없어</div>`;
+    return;
+  }
+
+  listEl.innerHTML = "";
+  let lastZone = null;
+  filtered.forEach(s => {
+    if (s.zone !== lastZone) {
+      lastZone = s.zone;
+      const zoneCount = filtered.filter(x => x.zone === s.zone).length;
+      const zh = document.createElement("div");
+      zh.className = "zone-header";
+      zh.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>${s.zone} (${zoneCount})</span>`;
+      listEl.appendChild(zh);
+    }
+    const done = isDone(s);
+    const memos = getMemoList(s.id);
+    const todoMemos = memos.filter(m => !m.done).length;
+
+    const row = document.createElement("div");
+    row.className = "store-row" + (done ? " done" : "");
+
+    const checkBtn = document.createElement("button");
+    checkBtn.type = "button";
+    checkBtn.className = "check-btn";
+    checkBtn.setAttribute("role", "checkbox");
+    checkBtn.setAttribute("aria-checked", done ? "true" : "false");
+    checkBtn.innerHTML = `<span class="check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>`;
+    checkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDone(s.id, !isDone(s));
+      renderList();
+    });
+
+    const main = document.createElement("div");
+    main.className = "store-main";
+    const top = document.createElement("div");
+    top.className = "store-top";
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "store-name";
+    nameSpan.textContent = s.name;
+    top.appendChild(nameSpan);
+
+    s.badges.forEach(b => {
+      const tag = document.createElement("span");
+      tag.className = "tag " + b.cls;
+      tag.textContent = b.text;
+      top.appendChild(tag);
+    });
+    if (todoMemos > 0) {
+      const mTag = document.createElement("span");
+      mTag.className = "tag blue";
+      mTag.textContent = `할 일 ${todoMemos}`;
+      top.appendChild(mTag);
+    } else if (memos.length > 0) {
+      const mTag = document.createElement("span");
+      mTag.className = "tag neutral";
+      mTag.textContent = "메모 완료";
+      top.appendChild(mTag);
+    }
+
+    const sub = document.createElement("div");
+    sub.className = "store-sub";
+    sub.innerHTML = `<span>${s.shortTime}</span><span class="sep">·</span><span>${s.manager}</span>`;
+    main.appendChild(top);
+    main.appendChild(sub);
+
+    const chev = document.createElement("span");
+    chev.className = "row-chevron";
+    chev.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>`;
+
+    row.appendChild(checkBtn);
+    row.appendChild(main);
+    row.appendChild(chev);
+    row.addEventListener("click", () => openDetail(s.id));
+    listEl.appendChild(row);
+  });
+}
+
+function renderMemoChecklist(containerEl, storeId, onChange) {
+  const list = getMemoList(storeId);
+  containerEl.innerHTML = "";
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.style.cssText = "font-size:13px;color:var(--faint);padding:4px 2px;";
+    empty.textContent = "아직 등록된 체크 메모가 없어";
+    containerEl.appendChild(empty);
+    return;
+  }
+  list.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "memo-item" + (item.done ? " done" : "");
+
+    const cb = document.createElement("button");
+    cb.type = "button";
+    cb.className = "check-btn";
+    cb.setAttribute("role", "checkbox");
+    cb.setAttribute("aria-checked", item.done ? "true" : "false");
+    cb.innerHTML = `<span class="check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>`;
+    cb.addEventListener("click", () => {
+      const cur = getMemoList(storeId);
+      const t = cur.find(x => x.id === item.id);
+      if (t) t.done = !t.done;
+      saveMemoList(storeId, cur);
+      if (onChange) onChange();
+    });
+
+    const txt = document.createElement("span");
+    txt.className = "memo-item-text";
+    txt.textContent = item.text;
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "memo-del-btn";
+    del.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>`;
+    del.addEventListener("click", () => {
+      const cur = getMemoList(storeId).filter(x => x.id !== item.id);
+      saveMemoList(storeId, cur);
+      if (onChange) onChange();
+    });
+
+    row.appendChild(cb);
+    row.appendChild(txt);
+    row.appendChild(del);
+    containerEl.appendChild(row);
+  });
+}
+
+function syncDetailMemos() {
+  if (!activeStoreId) return;
+  renderMemoChecklist(document.getElementById("dMemoList"), activeStoreId, () => {
+    syncDetailMemos();
+    renderList();
+  });
+}
+
+function openDetail(storeId) {
+  const s = STORES.find(x => x.id === storeId);
+  if (!s) return;
+  activeStoreId = storeId;
+
+  document.getElementById("dTitle").textContent = s.name;
+  document.getElementById("dSub").textContent = `${s.zone} · 담당 ${s.manager} · ${s.typeHours} · ${s.address}`;
+  document.getElementById("dMapBtn").href = s.mapUrl;
+
+  document.getElementById("dSales").textContent = s.sales;
+  document.getElementById("dMargin").textContent = s.margin;
+  const profitEl = document.getElementById("dProfit");
+  profitEl.textContent = s.profit;
+  profitEl.className = "kpi-val" + (s.profitNeg ? " neg" : "");
+
+  document.getElementById("dOwner").textContent = s.owner;
+  document.getElementById("dIssue").textContent = s.issue;
+
+  const conceptsEl = document.getElementById("dConcepts");
+  conceptsEl.innerHTML = "";
+  s.concepts.forEach(c => {
+    const t = document.createElement("span");
+    t.className = "tag neutral";
+    t.textContent = c;
+    conceptsEl.appendChild(t);
+  });
+  document.getElementById("dSupport").textContent = "지원금: " + s.support;
+  document.getElementById("dContract").textContent = "계약 종료일: " + s.contractEnd;
+
+  document.getElementById("memoInput").value = "";
+  syncDetailMemos();
+  syncDetailToggleBtn();
+  document.getElementById("detailBackdrop").classList.add("open");
+
+  if (getMemoList(s.id).length > 0) openMemoPopup(s);
+}
+
+function openMemoPopup(store) {
+  document.getElementById("popupStoreName").textContent = store.name;
+  const popupListEl = document.getElementById("popupMemoList");
+  const refreshPopup = () => {
+    renderMemoChecklist(popupListEl, store.id, () => {
+      refreshPopup();
+      syncDetailMemos();
+      renderList();
+    });
+  };
+  refreshPopup();
+  document.getElementById("memoPopupBackdrop").classList.add("open");
+}
+
+document.getElementById("popupCloseBtn").addEventListener("click", () => {
+  document.getElementById("memoPopupBackdrop").classList.remove("open");
+});
+document.getElementById("memoPopupBackdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) document.getElementById("memoPopupBackdrop").classList.remove("open");
+});
+
+function addMemoItem() {
+  if (!activeStoreId) return;
+  const inp = document.getElementById("memoInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  const cur = getMemoList(activeStoreId);
+  cur.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, done: false });
+  saveMemoList(activeStoreId, cur);
+  inp.value = "";
+  syncDetailMemos();
+  renderList();
+}
+document.getElementById("memoAddBtn").addEventListener("click", addMemoItem);
+document.getElementById("memoInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); addMemoItem(); }
+});
+
+function syncDetailToggleBtn() {
+  const s = STORES.find(x => x.id === activeStoreId);
+  if (!s) return;
+  const done = isDone(s);
+  const btn = document.getElementById("dToggleBtn");
+  btn.innerHTML = done
+    ? `<svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg><span>방문 완료됨 (취소)</span>`
+    : `<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>방문 완료 체크</span>`;
+}
+document.getElementById("dToggleBtn").addEventListener("click", () => {
+  if (!activeStoreId) return;
+  const s = STORES.find(x => x.id === activeStoreId);
+  setDone(activeStoreId, !isDone(s));
+  syncDetailToggleBtn();
+  renderList();
+});
+
+document.getElementById("closeDetail").addEventListener("click", () => {
+  document.getElementById("detailBackdrop").classList.remove("open");
+  activeStoreId = null;
+});
+document.getElementById("detailBackdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) {
+    document.getElementById("detailBackdrop").classList.remove("open");
+    activeStoreId = null;
+  }
+});
+
+document.getElementById("filterChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  currentFilter = btn.dataset.filter;
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+  renderList();
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  clearSearch.classList.toggle("show", searchQuery.length > 0);
+  renderList();
+});
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  clearSearch.classList.remove("show");
+  renderList();
+});
+
+const resetBtn = document.getElementById("resetBtn");
+resetBtn.addEventListener("click", () => {
+  if (undoSnapshot) {
+    STORES.forEach(s => setDone(s.id, undoSnapshot[s.id]));
+    undoSnapshot = null;
+    clearTimeout(resetTimer);
+    resetBtn.classList.remove("confirming");
+    resetBtn.querySelector("span").textContent = "전체 체크 해제";
+    renderList();
+    return;
+  }
+  const snap = {};
+  STORES.forEach(s => { snap[s.id] = isDone(s); });
+  STORES.forEach(s => setDone(s.id, false));
+  renderList();
+  undoSnapshot = snap;
+  resetBtn.classList.add("confirming");
+  resetBtn.querySelector("span").textContent = "되돌리기";
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(() => {
+    undoSnapshot = null;
+    resetBtn.classList.remove("confirming");
+    resetBtn.querySelector("span").textContent = "전체 체크 해제";
+  }, 4000);
+});
+
+const copyTodoBtn = document.getElementById("copyTodoBtn");
+copyTodoBtn.addEventListener("click", () => {
+  const todos = STORES.filter(s => !isDone(s)).map(s => `- ${s.name} (${s.shortTime})`);
+  const txt = todos.length ? `미방문 점포 ${todos.length}곳:\n` + todos.join("\n") : "14곳 모두 방문 완료!";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      copyTodoBtn.querySelector("span").textContent = "복사됨!";
+      setTimeout(() => { copyTodoBtn.querySelector("span").textContent = "미방문 복사"; }, 1800);
+    });
+  }
+});
+
+renderList();
+</script>
+</body>
+</html>
