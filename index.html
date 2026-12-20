@@ -923,7 +923,7 @@
     pointer-events: auto;
     transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s;
   }
-  .toast.no-btn { padding-right: 16px; white-space: normal; line-height: 1.4; }
+  .toast.no-btn { padding-right: 16px; white-space: normal; line-height: 1.4; width: max-content; }
   .toast-msg { min-width: 0; white-space: nowrap; }
   .toast.no-btn .toast-msg { white-space: normal; }
   .toast-btn {
@@ -944,6 +944,112 @@
     text-underline-offset: 3px;
   }
   .toast-btn:active { opacity: 0.6; }
+
+  /* 백업·복원 (전체 메모 모달 하단 보조 영역) */
+  #allMemoBackdrop .sheet-body { padding-bottom: 10px; }
+  .backup-bar {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--hero-border);
+    background: var(--card);
+    min-width: 0;
+  }
+  .backup-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+  .backup-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .backup-btn:active { transform: scale(0.97); opacity: 0.8; }
+  .backup-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* 현장 사진 촬영·점포명 워터마크 */
+  .photo-card {
+    padding: 16px;
+    gap: 12px;
+    max-height: 82vh;
+  }
+  .photo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .photo-head-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .photo-preview-wrap {
+    background: var(--fill);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .photo-preview {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 50vh;
+    object-fit: contain;
+    background: #0B0C0E;
+  }
+  .photo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+  .photo-actions .action-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -1031,6 +1137,7 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
           <span>카카오맵</span>
         </a>
+        <button type="button" class="action-btn secondary" id="dPhotoBtn">📷 현장 사진 찍기</button>
       </div>
 
       <div class="info-block">
@@ -1113,8 +1220,35 @@
       </button>
     </div>
     <div class="sheet-body" id="allMemoBody"></div>
+    <div class="backup-bar" role="group" aria-label="백업 및 복원">
+      <div class="backup-label">체크·메모·방문기록·핀 데이터 백업</div>
+      <div class="backup-actions">
+        <button type="button" class="backup-btn" id="backupSaveBtn">💾 백업 저장</button>
+        <button type="button" class="backup-btn" id="backupLoadBtn">📂 백업 불러오기</button>
+      </div>
+      <input type="file" id="backupFileInput" class="backup-file-input" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+    </div>
   </div>
 </div>
+
+<div class="popup-backdrop" id="photoBackdrop" role="dialog" aria-modal="true" aria-labelledby="photoTitle">
+  <div class="popup-card photo-card">
+    <div class="photo-head">
+      <h2 class="photo-head-title" id="photoTitle">현장 사진</h2>
+      <button type="button" class="close-btn" id="photoCloseBtn" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="photo-preview-wrap">
+      <img class="photo-preview" id="photoPreview" alt="점포명이 왼쪽 위에 표시된 현장 사진 미리보기">
+    </div>
+    <div class="photo-actions">
+      <button type="button" class="action-btn primary" id="photoSaveBtn">사진 저장 / 공유</button>
+      <button type="button" class="action-btn secondary" id="photoRetakeBtn">다시 찍기</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="photoInput" class="backup-file-input" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
 
 <div class="toast" id="undoToast" role="status" aria-live="polite">
   <span class="toast-msg" id="undoToastMsg"></span>
@@ -2201,6 +2335,360 @@ const resumeToastTimer = () => {
 });
 ["pointerleave", "pointerup", "pointercancel"].forEach((ev) => {
   toastEl.addEventListener(ev, resumeToastTimer, { passive: true });
+});
+
+// ── 백업 저장 / 불러오기 ─────────────────────────────
+const BACKUP_APP_ID = "paju-stores";
+const BACKUP_MAX_BYTES = 1024 * 1024;
+const STORE_ID_SET = new Set(STORES.map(s => s.id));
+const APP_KEY_RE = /^(?:visit|last_visit|pin|memo_list)_(.+)$/;
+
+function isAppStorageKey(key) {
+  if (key === "common_memo_list") return true;
+  const m = key.match(APP_KEY_RE);
+  return !!m && STORE_ID_SET.has(m[1]);
+}
+
+function collectAppBackupData() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && isAppStorageKey(key)) data[key] = localStorage.getItem(key);
+  }
+  return data;
+}
+
+function backupDateStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function showBackupToast(msg, duration) {
+  toastMemoContext = null;
+  showToast(msg, { duration: duration || 3600 });
+}
+
+function saveBackup() {
+  const payload = {
+    exported_at: new Date().toISOString(),
+    app: BACKUP_APP_ID,
+    data: collectAppBackupData()
+  };
+  const filename = "paju-stores-backup-" + backupDateStr() + ".json";
+  try {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (e) {
+    showBackupToast("백업 파일을 만들지 못했어. 다시 한 번 눌러 봐", 3800);
+    return;
+  }
+  showBackupToast("백업 저장 완료 · " + filename, 3600);
+}
+
+// 백업 data 검증 — 우리 앱 키만, 값 형식까지 확인. 통과하면 복원용 데이터, 아니면 null
+function validateBackupData(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const clean = {};
+  const keys = Object.keys(data);
+  for (const key of keys) {
+    const val = data[key];
+    if (typeof val !== "string") return null;
+    if (key === "common_memo_list") {
+      if (!isValidMemoJson(val)) return null;
+      clean[key] = val;
+      continue;
+    }
+    const m = key.match(/^(last_visit|memo_list|visit|pin)_(.+)$/);
+    if (!m || !STORE_ID_SET.has(m[2])) continue; // 우리 점포 키가 아니면 무시
+    if (m[1] === "visit" || m[1] === "pin") {
+      if (val !== "0" && val !== "1") return null;
+    } else if (m[1] === "last_visit") {
+      if (val.length === 0 || val.length > 10) return null;
+    } else if (m[1] === "memo_list") {
+      if (!isValidMemoJson(val)) return null;
+    }
+    clean[key] = val;
+  }
+  return clean;
+}
+
+function isValidMemoJson(raw) {
+  try {
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return false;
+    return arr.every(item => item && typeof item === "object" && typeof item.id === "string" && typeof item.text === "string");
+  } catch (e) {
+    return false;
+  }
+}
+
+function applyBackupData(data) {
+  const existing = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && isAppStorageKey(key)) existing.push(key);
+  }
+  existing.forEach(k => localStorage.removeItem(k));
+  Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+}
+
+function refreshAfterRestore() {
+  if (document.getElementById("allMemoBackdrop").classList.contains("open")) {
+    allMemoStoreSnapshot = getPendingMemoGroups().map(g => ({
+      storeId: g.store.id,
+      itemIds: g.items.map(i => i.id)
+    }));
+  }
+  refreshMemoUI(null);
+}
+
+function restoreBackupObject(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj) || obj.app !== BACKUP_APP_ID || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data)) {
+    showBackupToast("파주 점포 백업 파일이 아니야. 다른 파일을 골라 봐", 3800);
+    return false;
+  }
+  const clean = validateBackupData(obj.data);
+  if (!clean) {
+    showBackupToast("백업 내용이 올바르지 않아. 파일이 손상됐는지 확인해 봐", 3800);
+    return false;
+  }
+  const before = collectAppBackupData();
+  applyBackupData(clean);
+  refreshAfterRestore();
+  toastMemoContext = null;
+  showToast("백업을 불러왔어", {
+    undoLabel: "되돌리기",
+    duration: 5000,
+    onUndo: () => {
+      applyBackupData(before);
+      refreshAfterRestore();
+      showBackupToast("백업 불러오기를 되돌렸어", 3000);
+    }
+  });
+  return true;
+}
+
+function handleBackupFile(file) {
+  if (!file) return;
+  if (file.size > BACKUP_MAX_BYTES) {
+    showBackupToast("백업 파일이 너무 커. 파주 점포 백업 파일인지 확인해 봐", 3800);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onerror = () => showBackupToast("파일을 읽지 못했어. 다시 한 번 골라 봐", 3800);
+  reader.onload = () => {
+    let obj;
+    try {
+      obj = JSON.parse(String(reader.result));
+    } catch (e) {
+      showBackupToast("백업 파일을 읽을 수 없어. 파주 점포 백업 JSON 파일인지 확인해 봐", 3800);
+      return;
+    }
+    restoreBackupObject(obj);
+  };
+  reader.readAsText(file);
+}
+
+document.getElementById("backupSaveBtn").addEventListener("click", saveBackup);
+document.getElementById("backupLoadBtn").addEventListener("click", () => {
+  const inp = document.getElementById("backupFileInput");
+  inp.value = "";
+  inp.click();
+});
+document.getElementById("backupFileInput").addEventListener("change", (e) => {
+  const inp = e.target;
+  const file = inp.files && inp.files[0];
+  inp.value = "";
+  if (file) handleBackupFile(file);
+});
+
+// ── 현장 사진 · 점포명 워터마크 ─────────────────────────
+const PHOTO_MAX_SIDE = 2400;
+const PHOTO_JPEG_QUALITY = 0.92;
+let photoStoreId = null;
+let photoBlob = null;
+let photoPreviewUrl = null;
+
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("image load failed")); };
+    img.src = url;
+  });
+}
+
+function canvasToBlob(canvas, type, quality) {
+  return new Promise((resolve) => {
+    try { canvas.toBlob((b) => resolve(b), type, quality); }
+    catch (e) { resolve(null); }
+  });
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+// 원본 해상도(최대 변 2400px)로 그리고 왼쪽 위에 점포명만 워터마크로 합성
+function composeStorePhoto(img, storeName) {
+  const nw = img.naturalWidth || img.width;
+  const nh = img.naturalHeight || img.height;
+  const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(nw, nh));
+  const w = Math.max(1, Math.round(nw * scale));
+  const h = Math.max(1, Math.round(nh * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+
+  const minSide = Math.min(w, h);
+  const margin = Math.round(minSide * 0.032);
+  const fontStack = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif';
+  let fontSize = Math.max(14, Math.round(minSide * 0.042));
+  ctx.font = "700 " + fontSize + "px " + fontStack;
+  let px = Math.round(fontSize * 0.55);
+  let py = Math.round(fontSize * 0.34);
+  const maxTextW = Math.max(1, w - margin * 2 - px * 2);
+  let textW = ctx.measureText(storeName).width;
+  if (textW > maxTextW) {
+    fontSize = Math.max(10, Math.floor(fontSize * (maxTextW / textW)));
+    ctx.font = "700 " + fontSize + "px " + fontStack;
+    px = Math.round(fontSize * 0.55);
+    py = Math.round(fontSize * 0.34);
+    textW = ctx.measureText(storeName).width;
+  }
+  const badgeX = margin;
+  const badgeY = margin;
+  const badgeW = Math.round(textW + px * 2);
+  const badgeH = Math.round(fontSize + py * 2);
+
+  ctx.save();
+  drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, Math.round(badgeH * 0.28));
+  ctx.fillStyle = "rgba(10, 12, 16, 0.62)";
+  ctx.fill();
+  ctx.lineWidth = Math.max(1, Math.round(fontSize * 0.025));
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+  ctx.stroke();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.fillText(storeName, badgeX + px, badgeY + badgeH / 2);
+  ctx.restore();
+  return canvas;
+}
+
+function openPhotoPicker() {
+  const sid = activeStoreId || photoStoreId;
+  if (!sid) return;
+  photoStoreId = sid;
+  const inp = document.getElementById("photoInput");
+  inp.value = "";
+  inp.click();
+}
+
+async function handlePhotoFile(file) {
+  if (!file) return;
+  const store = STORES.find(s => s.id === photoStoreId) || STORES.find(s => s.id === activeStoreId);
+  if (!store) return;
+  try {
+    const img = await loadImageFromFile(file);
+    const canvas = composeStorePhoto(img, store.name);
+    if (!canvas) throw new Error("canvas unavailable");
+    const blob = await canvasToBlob(canvas, "image/jpeg", PHOTO_JPEG_QUALITY);
+    canvas.width = 0;
+    canvas.height = 0;
+    if (!blob) throw new Error("toBlob failed");
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoBlob = blob;
+    photoPreviewUrl = URL.createObjectURL(blob);
+    document.getElementById("photoTitle").textContent = store.name + " 현장 사진";
+    document.getElementById("photoPreview").src = photoPreviewUrl;
+    document.getElementById("photoBackdrop").classList.add("open");
+  } catch (e) {
+    showBackupToast("사진을 불러오지 못했어. 다른 사진으로 다시 시도해 봐", 3800);
+  }
+}
+
+function buildPhotoFile() {
+  const store = STORES.find(s => s.id === photoStoreId);
+  const name = store ? store.name : "파주점포";
+  const filename = name.replace(/\s+/g, "") + "-현장사진-" + backupDateStr() + ".jpg";
+  return new File([photoBlob], filename, { type: "image/jpeg" });
+}
+
+async function saveOrSharePhoto() {
+  if (!photoBlob) return;
+  const file = buildPhotoFile();
+  if (navigator.canShare && navigator.share) {
+    let shareable = false;
+    try { shareable = navigator.canShare({ files: [file] }); } catch (e) { shareable = false; }
+    if (shareable) {
+      try {
+        await navigator.share({ files: [file], title: file.name });
+        showBackupToast("사진을 공유했어", 3000);
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+  }
+  try {
+    const url = URL.createObjectURL(photoBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showBackupToast("사진 저장 완료 · " + file.name, 3600);
+  } catch (e) {
+    showBackupToast("사진을 저장하지 못했어. 다시 한 번 눌러 봐", 3800);
+  }
+}
+
+function closePhotoModal() {
+  document.getElementById("photoBackdrop").classList.remove("open");
+  document.getElementById("photoPreview").removeAttribute("src");
+  if (photoPreviewUrl) { URL.revokeObjectURL(photoPreviewUrl); photoPreviewUrl = null; }
+  photoBlob = null;
+}
+
+document.getElementById("dPhotoBtn").addEventListener("click", openPhotoPicker);
+document.getElementById("photoRetakeBtn").addEventListener("click", openPhotoPicker);
+document.getElementById("photoSaveBtn").addEventListener("click", saveOrSharePhoto);
+document.getElementById("photoCloseBtn").addEventListener("click", closePhotoModal);
+document.getElementById("photoBackdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closePhotoModal();
+});
+document.getElementById("photoInput").addEventListener("change", (e) => {
+  const inp = e.target;
+  const file = inp.files && inp.files[0];
+  inp.value = "";
+  if (file) handlePhotoFile(file);
 });
 
 document.addEventListener("visibilitychange", () => {
